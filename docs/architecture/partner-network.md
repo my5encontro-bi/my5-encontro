@@ -14,20 +14,29 @@ A national directory of businesses that may support real-world experiences conne
 - `public.partner_categories`: directory categories.
 - `public.partner_directory`: candidate and approved directory entries.
 - RLS is enabled on both tables.
-- Anonymous/authenticated users can read only active categories and records with `is_published=true` AND `verification_status='verified'`.
-- Management is restricted to authenticated accounts with trusted `app_metadata.role` of `admin` or `moderator`; user-editable metadata is not trusted.
+- Anonymous users can read only active categories and entries with `is_published=true` AND `verification_status='verified'`.
+- Trusted authenticated staff with `app_metadata.role` of `admin` or `moderator` can manage the catalogue. User-editable metadata is not trusted.
 - Candidate imports default to `pending_review` and `is_published=false`.
 - A database check prevents publishing unless the record is verified.
+- No user relationship data or private user information is replicated from MY5 Encontro to Afro Local.
 
 ## Initial source review (Afro Local snapshot, 2027-01-01)
 CNAE-based active registry candidates observed:
 - Hotels/pousadas, CNAE 5510801: 21 active registry records, 19 with trade names.
 - Apart-hotels, CNAE 5510802: 1 active registry record.
-- Motels, CNAE 5510803: 1 active registry record.
+- Motel CNAE 5510803: 1 active registry record.
 - Flower/plant retail, CNAE 4789002: 22 active registry records, 10 with trade names.
 - Gift/souvenir-related CNAE 4789001: 66 active records overall, but the classification is broad and noisy; names need manual review.
 
-The imported sample was seeded as pending review only. CNAE 5510802/5510803 names may not actually be motels; they must not be presented as motel partners until individually validated. Some trade names and category assignments may be inaccurate.
+## MY5 database import snapshot
+33 records are loaded as unpublished candidates:
+- 21 in hospitality (19 from hotel/pousada CNAE and 2 with lodging-related CNAEs requiring manual classification).
+- 9 flower/plant candidates.
+- 3 gift/experience candidates.
+- 0 public/published partners.
+- The dedicated `moteis` category exists but currently has no confirmed motel candidate.
+
+CNAE 5510802/5510803 names may not actually be motels; they must not be presented as motel partners until individually validated. Some trade names and category assignments may be inaccurate.
 
 ## Remaining delivery work
 1. Review each candidate's name, activity, current operation, public channels, municipality, and source freshness.
@@ -39,4 +48,4 @@ The imported sample was seeded as pending review only. CNAE 5510802/5510803 name
 7. Configure the production domain, legal notices, privacy policy, and data retention.
 
 ## Launch status
-Database foundation created and SQL policies installed. Initial candidate records are unpublished. No frontend integration, live partner verification, outreach, production publication, or end-to-end user-account test is claimed by this document.
+Database foundation, RLS policies, and candidate import are in place. Candidate records remain unpublished. No frontend integration, live partner verification, outreach, production publication, or end-to-end user-account test is claimed by this document.
