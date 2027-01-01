@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17152b">
+  <meta name="description" content="Descubra lugares, experiências e parceiros para seus encontros com MY5 Encontro.">
+  <title>Catálogo de parceiros | MY5 Encontro</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="MY5 Encontro início"><span class="brand-mark">MY<span>5</span></span><span>ENCONTRO</span></a>
+    <nav aria-label="Navegação principal"><a href="../">Início</a><a class="active" href="./">Parceiros</a><a href="#categorias">Categorias</a></nav>
+    <a class="account" href="../login/">Entrar</a>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">MY5 ENCONTRO · EXPERIÊNCIAS REAIS</p>
+        <h1>Seu próximo encontro<br><em>começa aqui.</em></h1>
+        <p class="intro">Descubra lugares, serviços e experiências para transformar conexões em bons momentos.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="spark">✦</div><div class="hero-chip chip-one">um lugar especial</div><div class="hero-chip chip-two">bons momentos</div><div class="hero-heart">♡</div></div>
+    </section>
+    <section class="search-panel" aria-label="Buscar parceiros">
+      <label class="search-field"><span>O que você procura?</span><input id="search" type="search" placeholder="Ex.: motel, flores, restaurante..."></label>
+      <label class="search-field"><span>Cidade</span><input id="city" type="search" placeholder="Digite sua cidade"></label>
+      <label class="search-field state-field"><span>Estado</span><select id="state"><option value="">Todos</option></select></label>
+      <button id="clear" class="clear-button" type="button">Limpar</button>
+    </section>
+    <section id="categorias" class="catalog-section">
+      <div class="section-heading"><div><p class="eyebrow">ENCONTRE O QUE COMBINA</p><h2>Explore por categoria</h2></div><p class="muted">Parceiros verificados pelo MY5</p></div>
+      <div id="categories" class="category-list"><button class="category active" data-category="">Todos</button></div>
+    </section>
+    <section class="results-section">
+      <div class="results-heading"><div><h2>Parceiros em destaque</h2><p id="result-count" class="muted">Carregando parceiros...</p></div><select id="sort" aria-label="Ordenar parceiros"><option value="name">Nome: A–Z</option><option value="city">Cidade</option></select></div>
+      <div id="results" class="partner-grid"><div class="loading">Preparando o catálogo...</div></div>
+      <p id="empty" class="empty" hidden>Nenhum parceiro publicado corresponde à sua busca. Tente outra categoria ou cidade.</p>
+    </section>
+    <section class="join-banner"><div><p class="eyebrow">VOCÊ TEM UM NEGÓCIO?</p><h2>Faça parte das conexões MY5.</h2><p>Apresente seu estabelecimento a pessoas que procuram experiências e bons momentos.</p></div><a href="mailto:parceiros@my5encontro.com.br?subject=Quero%20ser%20parceiro%20MY5" class="join-link">Quero ser parceiro <span>↗</span></a></section>
+  </main>
+  <footer><a class="brand footer-brand" href="../"><span class="brand-mark">MY<span>5</span></span><span>ENCONTRO</span></a><p>Conexões reais. Experiências melhores.</p><small>© MY5 Encontro · Catálogo de parceiros</small></footer>
+  <script src="./config.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
